@@ -303,7 +303,11 @@
         document.querySelectorAll('.filter-options-grid label').forEach(label => {
             const input  = label.querySelector('input[data-term]');
             const textEl = label.querySelector('.option-text');
-            if (input && textEl) textEl.textContent = termLabel(input.dataset.term);
+            if (input && textEl) {
+                const label = termLabel(input.dataset.term);
+                textEl.textContent = label;
+                textEl.title = label;
+            }
         });
 
         // Carousel dots
